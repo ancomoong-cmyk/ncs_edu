@@ -1,0 +1,564 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>2026 생성형 AI 교육방침 및 전략 인포그래픽</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#4F46E5',
+                        secondary: '#06B6D4',
+                        accent: '#E11D48',
+                        neutral: '#1F2937',
+                        bg: '#F8FAFC',
+                    },
+                    fontFamily: {
+                        sans: ['Noto Sans KR', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+            height: 350px;
+            max-height: 400px;
+        }
+
+        @media (max-width: 640px) {
+            .chart-container {
+                height: 300px;
+            }
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            background-color: #F8FAFC;
+            color: #1F2937;
+        }
+
+        .card {
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        .card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+        }
+
+        /* PDF 출력 시 페이지 잘림 방지 스타일 */
+        section {
+            page-break-inside: avoid;
+            break-inside: avoid;
+        }
+    </style>
+</head>
+<body class="bg-bg text-neutral antialiased">
+
+    <header class="bg-white shadow-md sticky top-0 z-50 no-print">
+        <div class="container mx-auto px-4 py-4 flex justify-between items-center">
+            <h1 class="text-2xl font-bold text-primary flex items-center gap-2">
+                <span>⚡</span> 2026 AI Education Strategy
+            </h1>
+            <nav class="hidden md:flex space-x-6 text-sm font-semibold text-gray-600">
+                <a href="#trends" class="hover:text-primary transition">산업 트렌드</a>
+                <a href="#comparison" class="hover:text-primary transition">교육 이원화 전략</a>
+                <a href="#core" class="hover:text-primary transition">공통 핵심</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container mx-auto px-4 py-8 space-y-12" id="pdf-content">
+
+        <section id="trends" class="grid grid-cols-1 md:grid-cols-2 gap-8 items-center pt-4">
+            <div class="space-y-6">
+                <div class="inline-block bg-primary text-white text-xs font-bold px-3 py-1 rounded-full">2026 전망 보고서 요약</div>
+                <h2 class="text-4xl font-extrabold text-neutral leading-tight">
+                    생성형 AI, <span class="text-transparent bg-clip-text bg-gradient-to-r from-primary to-secondary">기술에서 '직무 필수 역량'으로</span>
+                </h2>
+                <p class="text-lg text-gray-600 leading-relaxed">
+                    2026년은 생성형 AI가 단순한 도구를 넘어 모든 산업의 표준 직무 역량으로 자리 잡는 해입니다. 
+                    과거의 이론 중심, 범용적 AI 교육은 더 이상 유효하지 않습니다. 
+                    이제 교육은 성과와 직무 전문성이라는 두 가지 명확한 목표를 향해 나아가야 합니다.
+                </p>
+                <div class="grid grid-cols-2 gap-4">
+                    <div class="bg-white p-4 rounded-lg shadow border-l-4 border-primary">
+                        <div class="text-2xl mb-2">🎯</div>
+                        <h3 class="font-bold text-sm">목적 중심 교육</h3>
+                        <p class="text-xs text-gray-500">단순 학습 지양, 성과 창출 지향</p>
+                    </div>
+                    <div class="bg-white p-4 rounded-lg shadow border-l-4 border-accent">
+                        <div class="text-2xl mb-2">🛡️</div>
+                        <h3 class="font-bold text-sm">안전한 활용</h3>
+                        <p class="text-xs text-gray-500">보안, 윤리, 검증 필수화</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="bg-white rounded-xl shadow-lg p-6 card">
+                <h3 class="text-lg font-bold text-neutral mb-2 border-b pb-2">교육 패러다임의 변화 (2023 vs 2026)</h3>
+                <p class="text-sm text-gray-500 mb-4">
+                    과거 기술 이해 중심에서 안전한 실무 적용 중심으로 교육의 무게중심이 이동했습니다.
+                </p>
+                <div class="chart-container">
+                    <canvas id="trendRadarChart"></canvas>
+                </div>
+            </div>
+        </section>
+
+        <section id="comparison" class="bg-white rounded-2xl shadow-xl overflow-hidden">
+            <div class="bg-neutral p-8 text-center">
+                <h2 class="text-3xl font-bold text-white mb-2">교육 이원화 전략 (Dual Track Strategy)</h2>
+                <p class="text-gray-300">재직자와 취업자는 목표가 다릅니다. 따라서 교육 전략도 완전히 분리되어야 합니다.</p>
+            </div>
+            
+            <div class="grid grid-cols-1 lg:grid-cols-2">
+                <div class="p-8 bg-blue-50 border-b lg:border-b-0 lg:border-r border-gray-200">
+                    <div class="flex items-center gap-3 mb-4">
+                        <span class="text-3xl bg-white p-2 rounded-lg shadow">🏢</span>
+                        <div>
+                            <h3 class="text-2xl font-bold text-primary">재직자 과정</h3>
+                            <span class="text-sm font-semibold text-gray-500">KPI: 생산성 & 조직 확산</span>
+                        </div>
+                    </div>
+                    <p class="text-gray-700 mb-6 text-sm">
+                        배우는 AI가 아닌 바로 쓰는 AI를 지향합니다. 개인의 업무 시간을 절감하고 조직 전체로 확산시키는 사내 전문가 양성이 목표입니다.
+                    </p>
+                    <ul class="space-y-2 mb-6">
+                        <li class="flex items-start">
+                            <span class="text-primary mr-2">✓</span>
+                            <span class="text-xs text-gray-600">이론 최소화: 실무 도구(Copilot 등) 활용 중심</span>
+                        </li>
+                        <li class="flex items-start">
+                            <span class="text-primary mr-2">✓</span>
+                            <span class="text-xs text-gray-600">자동화: 보고서, 문서 작성 워크플로우 자동화</span>
+                        </li>
+                    </ul>
+                    
+                    <div class="bg-white p-4 rounded-lg shadow-sm">
+                        <h4 class="font-bold text-xs text-gray-800 mb-2">재직자 주요 교육 성과 목표</h4>
+                        <div class="chart-container" style="height: 200px;">
+                            <canvas id="incumbentBarChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="p-8 bg-pink-50">
+                    <div class="flex items-center gap-3 mb-4">
+                        <span class="text-3xl bg-white p-2 rounded-lg shadow">🎓</span>
+                        <div>
+                            <h3 class="text-2xl font-bold text-accent">취업자(부트캠프) 과정</h3>
+                            <span class="text-sm font-semibold text-gray-500">KPI: 포트폴리오 & 직무 역량</span>
+                        </div>
+                    </div>
+                    <p class="text-gray-700 mb-6 text-sm">
+                        직무 고정 트랙을 운영합니다. AI 기술 자체보다는 특정 직무에서 성과를 낼 수 있음을 증명하는 포트폴리오가 핵심입니다.
+                    </p>
+                    <ul class="space-y-2 mb-6">
+                        <li class="flex items-start">
+                            <span class="text-accent mr-2">✓</span>
+                            <span class="text-xs text-gray-600">직무 트랙화: AI 마케터, AI PM 등 특화 과정</span>
+                        </li>
+                        <li class="flex items-start">
+                            <span class="text-accent mr-2">✓</span>
+                            <span class="text-xs text-gray-600">현업 프로젝트: 기업 과제 기반 결과물 제작</span>
+                        </li>
+                    </ul>
+
+                    <div class="bg-white p-4 rounded-lg shadow-sm">
+                        <h4 class="font-bold text-xs text-gray-800 mb-2">유망 AI 직무 트랙 수요 전망</h4>
+                        <div class="chart-container" style="height: 200px;">
+                            <canvas id="seekerDoughnutChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="p-8 bg-white border-t border-gray-200">
+                <h3 class="text-xl font-bold text-center mb-2">커리큘럼 구성 비율 비교</h3>
+                <div class="chart-container">
+                    <canvas id="curriculumStackChart"></canvas>
+                </div>
+            </div>
+        </section>
+
+        <section id="core" class="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <div class="md:col-span-3 text-center mb-4">
+                <h2 class="text-3xl font-bold text-neutral">3대 공통 교육 지향점</h2>
+                <p class="text-gray-600 mt-2">대상은 다르지만, 모든 AI 교육이 반드시 포함해야 할 핵심 가치입니다.</p>
+            </div>
+
+            <div class="bg-white p-6 rounded-xl shadow-md card border-t-4 border-secondary">
+                <div class="text-4xl mb-4 text-center">💻</div>
+                <h3 class="text-xl font-bold text-center mb-2">PBL 강화</h3>
+                <p class="text-sm text-gray-600 text-center">
+                    실제 산업 데이터를 활용한 문제 해결형 프로젝트 비중을 30% 이상으로 의무화합니다.
+                </p>
+            </div>
+
+            <div class="bg-white p-6 rounded-xl shadow-md card border-t-4 border-primary">
+                <div class="text-4xl mb-4 text-center">📊</div>
+                <h3 class="text-xl font-bold text-center mb-2">AI 리터러시 표준화</h3>
+                <p class="text-sm text-gray-600 text-center">
+                    공통 기초 → 직무별 심화 → 업종별 응용으로 이어지는 단계별 커리큘럼을 표준화합니다.
+                </p>
+            </div>
+
+            <div class="bg-white p-6 rounded-xl shadow-md card border-t-4 border-accent">
+                <div class="text-4xl mb-4 text-center">🔒</div>
+                <h3 class="text-xl font-bold text-center mb-2">보안/윤리 필수화</h3>
+                <p class="text-sm text-gray-600 text-center">
+                    정보보안, 개인정보 보호, 저작권 대응은 안전한 AI 활용을 위한 필수 모듈입니다.
+                </p>
+            </div>
+        </section>
+
+        <section class="bg-neutral text-white rounded-2xl p-8 md:p-12 shadow-2xl mb-8">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
+                <div>
+                    <h2 class="text-3xl font-bold mb-6">성공의 기준이 바뀝니다</h2>
+                    <p class="text-gray-300 mb-6 text-lg">
+                        교육의 성과는 수료율이 아닌 현장에서 증명되는 실질적 가치입니다.
+                    </p>
+                    <div class="space-y-4">
+                        <div class="flex items-center p-3 bg-gray-800 rounded-lg">
+                            <span class="text-2xl mr-4">📉</span>
+                            <div>
+                                <h4 class="font-bold text-secondary">재직자 KPI</h4>
+                                <p class="text-xs text-gray-400">업무 시간 절감률, 사내 Use Case 도출 건수</p>
+                            </div>
+                        </div>
+                        <div class="flex items-center p-3 bg-gray-800 rounded-lg">
+                            <span class="text-2xl mr-4">📂</span>
+                            <div>
+                                <h4 class="font-bold text-accent">취업자 KPI</h4>
+                                <p class="text-xs text-gray-400">포트폴리오 완성도, 기업 현장 평가 점수</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="bg-white text-neutral p-6 rounded-xl">
+                    <h3 class="font-bold text-center mb-4">핵심 역량 중요도 분포</h3>
+                    <div class="chart-container">
+                        <canvas id="corePolarChart"></canvas>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="flex flex-wrap justify-center gap-4 pb-8 no-print">
+            <a href="https://www.naver.com" 
+               target="_blank" 
+               class="bg-primary hover:bg-indigo-700 text-white font-bold py-4 px-10 rounded-full shadow-xl transition-all transform hover:scale-105 active:scale-95 flex items-center gap-3 group">
+                <span class="text-lg">2026년 교육과정 상세보기</span>
+                <span class="text-xl group-hover:translate-x-1 transition-transform">➔</span>
+            </a>
+            <button id="downloadPdf" 
+               class="bg-accent hover:bg-rose-700 text-white font-bold py-4 px-10 rounded-full shadow-xl transition-all transform hover:scale-105 active:scale-95 flex items-center gap-3 group">
+                <span class="text-lg">PDF 출력하기</span>
+                <span class="text-xl">💾</span>
+            </button>
+        </section>
+        
+        <footer class="text-center text-gray-400 text-sm py-8 border-t border-gray-200">
+            <p>&copy; 2026 AI Education Strategy Report. Based on Ministry of Employment and Labor KDT Analysis.</p>
+        </footer>
+
+    </main>
+
+    <script>
+        function wrapLabel(str, maxLen = 16) {
+            if (str.length <= maxLen) return str;
+            const words = str.split(' ');
+            const lines = [];
+            let currentLine = words[0];
+
+            for (let i = 1; i < words.length; i++) {
+                if (currentLine.length + 1 + words[i].length <= maxLen) {
+                    currentLine += ' ' + words[i];
+                } else {
+                    lines.push(currentLine);
+                    currentLine = words[i];
+                }
+            }
+            lines.push(currentLine);
+            return lines;
+        }
+
+        Chart.defaults.font.family = "'Noto Sans KR', sans-serif";
+        Chart.defaults.color = '#4B5563';
+        
+        const commonOptions = {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+                legend: {
+                    position: 'bottom',
+                    labels: { boxWidth: 12, padding: 15 }
+                },
+                tooltip: {
+                    padding: 12,
+                    backgroundColor: 'rgba(31, 41, 55, 0.9)',
+                    titleFont: { size: 14 },
+                    bodyFont: { size: 13 },
+                    callbacks: {
+                        title: function(tooltipItems) {
+                            const item = tooltipItems[0];
+                            let label = item.chart.data.labels[item.dataIndex];
+                            if (Array.isArray(label)) {
+                                return label.join(' ');
+                            } else {
+                                return label;
+                            }
+                        }
+                    }
+                }
+            }
+        };
+
+        const radarCtx = document.getElementById('trendRadarChart').getContext('2d');
+        new Chart(radarCtx, {
+            type: 'radar',
+            data: {
+                labels: [
+                    wrapLabel('AI 이론 및 원리 이해'), 
+                    wrapLabel('프롬프트 엔지니어링 기초'), 
+                    wrapLabel('보안 및 윤리 리스크 관리'), 
+                    wrapLabel('직무별 실무 적용 프로젝트'), 
+                    wrapLabel('결과물 검증 및 리뷰'),
+                    wrapLabel('SaaS/Tool 활용 능력')
+                ],
+                datasets: [{
+                    label: '2023년 (기존)',
+                    data: [90, 80, 20, 30, 20, 40],
+                    fill: true,
+                    backgroundColor: 'rgba(156, 163, 175, 0.2)',
+                    borderColor: 'rgb(156, 163, 175)',
+                    pointBackgroundColor: 'rgb(156, 163, 175)',
+                    pointBorderColor: '#fff',
+                    pointHoverBackgroundColor: '#fff',
+                    pointHoverBorderColor: 'rgb(156, 163, 175)'
+                }, {
+                    label: '2026년 (미래)',
+                    data: [30, 50, 90, 95, 85, 90],
+                    fill: true,
+                    backgroundColor: 'rgba(79, 70, 229, 0.2)',
+                    borderColor: '#4F46E5',
+                    pointBackgroundColor: '#4F46E5',
+                    pointBorderColor: '#fff',
+                    pointHoverBackgroundColor: '#fff',
+                    pointHoverBorderColor: '#4F46E5'
+                }]
+            },
+            options: {
+                ...commonOptions,
+                scales: {
+                    r: {
+                        angleLines: { color: 'rgba(0,0,0,0.05)' },
+                        grid: { color: 'rgba(0,0,0,0.05)' },
+                        pointLabels: {
+                            font: { size: 10, weight: '600' }
+                        },
+                        ticks: { display: false }
+                    }
+                }
+            }
+        });
+
+        const incumbentCtx = document.getElementById('incumbentBarChart').getContext('2d');
+        new Chart(incumbentCtx, {
+            type: 'bar',
+            data: {
+                labels: [
+                    wrapLabel('반복 업무 자동화'), 
+                    wrapLabel('데이터 기반 의사결정'), 
+                    wrapLabel('보고서/문서 작성 시간 단축'), 
+                    wrapLabel('사내 봇 제작 및 공유')
+                ],
+                datasets: [{
+                    label: '중요도 점수',
+                    data: [9.5, 8.8, 9.2, 8.5],
+                    backgroundColor: '#4F46E5',
+                    borderRadius: 4
+                }]
+            },
+            options: {
+                ...commonOptions,
+                indexAxis: 'y',
+                scales: {
+                    x: {
+                        beginAtZero: true,
+                        max: 10,
+                        grid: { display: false }
+                    },
+                    y: {
+                        grid: { display: false }
+                    }
+                },
+                plugins: {
+                    ...commonOptions.plugins,
+                    legend: { display: false }
+                }
+            }
+        });
+
+        const seekerCtx = document.getElementById('seekerDoughnutChart').getContext('2d');
+        new Chart(seekerCtx, {
+            type: 'doughnut',
+            data: {
+                labels: [
+                    wrapLabel('AI 서비스 기획/PM'), 
+                    wrapLabel('AI 마케팅/콘텐츠'), 
+                    wrapLabel('AI 데이터 분석'), 
+                    wrapLabel('AI 개발/엔지니어링'),
+                    wrapLabel('AI 운영/자동화')
+                ],
+                datasets: [{
+                    data: [25, 30, 20, 15, 10],
+                    backgroundColor: [
+                        '#E11D48',
+                        '#F43F5E',
+                        '#FB7185', 
+                        '#FDA4AF',
+                        '#FECDD3' 
+                    ],
+                    borderWidth: 0,
+                    hoverOffset: 4
+                }]
+            },
+            options: {
+                ...commonOptions,
+                cutout: '60%',
+                plugins: {
+                    ...commonOptions.plugins,
+                    legend: {
+                        position: 'right',
+                        labels: { boxWidth: 10, padding: 8, font: { size: 10 } }
+                    }
+                }
+            }
+        });
+
+        const stackCtx = document.getElementById('curriculumStackChart').getContext('2d');
+        new Chart(stackCtx, {
+            type: 'bar',
+            data: {
+                labels: ['재직자 과정', '취업자 과정'],
+                datasets: [
+                    {
+                        label: '기초 이론',
+                        data: [10, 15],
+                        backgroundColor: '#9CA3AF'
+                    },
+                    {
+                        label: '도구 활용',
+                        data: [60, 20],
+                        backgroundColor: '#4F46E5'
+                    },
+                    {
+                        label: '프로젝트/검증',
+                        data: [20, 50],
+                        backgroundColor: '#E11D48'
+                    },
+                    {
+                        label: '보안/윤리',
+                        data: [10, 15],
+                        backgroundColor: '#06B6D4'
+                    }
+                ]
+            },
+            options: {
+                ...commonOptions,
+                scales: {
+                    x: { stacked: true, grid: { display: false } },
+                    y: { 
+                        stacked: true, 
+                        beginAtZero: true, 
+                        max: 100,
+                        ticks: { callback: function(value) { return value + '%' } }
+                    }
+                }
+            }
+        });
+
+        const polarCtx = document.getElementById('corePolarChart').getContext('2d');
+        new Chart(polarCtx, {
+            type: 'polarArea',
+            data: {
+                labels: [
+                    wrapLabel('문제 정의 능력'),
+                    wrapLabel('윤리적 판단력'),
+                    wrapLabel('데이터 리터러시'),
+                    wrapLabel('프롬프트 최적화'),
+                    wrapLabel('협업 커뮤니케이션')
+                ],
+                datasets: [{
+                    label: '중요도',
+                    data: [90, 85, 80, 75, 70],
+                    backgroundColor: [
+                        'rgba(6, 182, 212, 0.7)',
+                        'rgba(79, 70, 229, 0.7)',
+                        'rgba(225, 29, 72, 0.7)',
+                        'rgba(245, 158, 11, 0.7)',
+                        'rgba(16, 185, 129, 0.7)'
+                    ],
+                    borderWidth: 1,
+                    borderColor: '#fff'
+                }]
+            },
+            options: {
+                ...commonOptions,
+                scales: {
+                    r: {
+                        ticks: { display: false },
+                        grid: { color: 'rgba(0,0,0,0.05)' }
+                    }
+                },
+                plugins: {
+                    ...commonOptions.plugins,
+                    legend: { position: 'right', labels: { boxWidth: 10, font: {size: 10} } }
+                }
+            }
+        });
+
+        document.getElementById('downloadPdf').addEventListener('click', () => {
+            // 헤더와 버튼들을 제외한 메인 콘텐츠만 캡처
+            const element = document.getElementById('pdf-content');
+            
+            // PDF 출력을 위한 임시 스타일 적용 및 캡처 설정
+            const opt = {
+                margin: [15, 15, 15, 15], // 상하좌우 여백 설정
+                filename: '2026_AI_Education_Strategy.pdf',
+                image: { type: 'jpeg', quality: 0.98 },
+                html2canvas: { 
+                    scale: 2, 
+                    useCORS: true,
+                    logging: false,
+                    letterRendering: true,
+                    scrollY: 0, // 스크롤 위치를 0으로 고정하여 첫 페이지부터 캡처
+                    windowWidth: document.documentElement.offsetWidth
+                },
+                jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' },
+                pagebreak: { mode: ['avoid-all', 'css', 'legacy'] } // 적절한 위치에서 페이지가 넘어가도록 설정
+            };
+            
+            // 저장 프로세스 시작
+            html2pdf().set(opt).from(element).save().then(() => {
+                // 저장 완료 후 필요한 후속 처리가 있다면 여기에 작성
+            });
+        });
+
+    </script>
+</body>
+</html>
